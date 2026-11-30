@@ -12,6 +12,7 @@
 		"issues": "https://github.com/eddie-ljb/eddies-civ-mod/issues"
 	},
 	"license": "MPL-2.0",
+	"icon": "assets/eddies-civ-mca-addon/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
