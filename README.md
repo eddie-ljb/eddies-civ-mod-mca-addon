@@ -20,7 +20,7 @@ Voraussetzungen: Eddies Civ Mod, MCA Reborn ab 8.2.0 für Minecraft 26.3, Fabric
 ```
 ./gradlew build
 ```
-Das Jar liegt danach in `build/libs/`. Der Kern kommt über [JitPack](https://jitpack.io) (`core_version` in `gradle.properties` ist ein Git-Tag von eddies-civ-mod; der erste Abruf eines Tags baut ihn dort und dauert einige Minuten).
+Das Jar liegt danach in `build/libs/`. Der Kern kommt über [JitPack](https://jitpack.io) (`core_version` in `gradle.properties` ist ein Git-Tag oder Commit-Hash von eddies-civ-mod; der erste Abruf eines Tags baut ihn dort und dauert einige Minuten).
 
 Gegen einen lokalen Kern bauen:
 ```
