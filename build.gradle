@@ -1,0 +1,65 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+    archivesName = 'eddies-civ-mca-addon'
+}
+
+repositories {
+    mavenLocal {
+        // nur fuer den lokalen Kern (-Pcore_group=de.etiennebader), nie fuer fremde Artefakte
+        content { includeGroup 'de.etiennebader' }
+    }
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+        content { includeGroup 'com.github.eddie-ljb.eddies-civ-mod' }
+    }
+    exclusiveContent {
+        // MCA Reborn liegt auf Modrinth; das Maven-Repo liefert nur diese Gruppe.
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Beide Mods werden nur zum Kompilieren gebraucht; zur Laufzeit liefern Spieler sie selbst mit.
+    compileOnly "${project.core_group}:civ-fabric:${project.core_version}"
+    compileOnly "${project.core_group}:civ-domain:${project.core_version}"
+    compileOnly "${project.core_group}:civ-application:${project.core_version}"
+    compileOnly "${project.core_group}:civ-server:${project.core_version}"
+    compileOnly "maven.modrinth:minecraft-comes-alive-reborn:${project.mca_version}"
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    def projectName = project.name
+    inputs.property "projectName", projectName
+
+    from(rootProject.file("LICENSE")) {
+        rename { "${it}_$projectName" }
+    }
+}
