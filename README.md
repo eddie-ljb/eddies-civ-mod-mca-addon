@@ -40,3 +40,16 @@ Der Kern bietet dafür Haken im Paket `api`: `CivApi.overrideVillagerIdentity`, 
 
 ## Lizenz
 Quellcode unter MPL-2.0 (siehe `LICENSE`). MCA Reborn steht unter GPL-3.0; das Add-on liefert keinen MCA-Code mit, spricht aber MCA-Klassen direkt an. Prüfe die Lizenzfrage, bevor du das Add-on weiterverbreitest.
+
+## Release
+Ein Git-Tag `v<Version>` (z. B. `v1.1.0`, mit Bindestrich wie `v1.2.0-beta` als Vorabversion) startet `.github/workflows/release.yml`: bauen, GitHub-Release mit Jar anlegen, dieselbe Version auf Modrinth veröffentlichen.
+
+Einmalig unter *Settings → Secrets and variables → Actions* anlegen:
+
+| Name | Art | Inhalt |
+|---|---|---|
+| `MODRINTH_TOKEN` | Secret | persönlicher Modrinth-Token mit dem Recht „Create versions“ |
+| `MODRINTH_PROJECT_ID` | Secret | ID des Add-on-Projekts auf Modrinth (Projektseite → Optionen) |
+| `CORE_MODRINTH_ID` | Variable (optional) | Slug oder ID von Eddies Civ Mod auf Modrinth, Standard `eddies-civ-mod` |
+
+Modrinth-Eintrag (Beschreibung, Links, Icon): [`docs/modrinth/MODRINTH.md`](docs/modrinth/MODRINTH.md).
